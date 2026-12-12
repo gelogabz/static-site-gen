@@ -20,7 +20,29 @@ def _internal_links():
                     yield source, target
 
 
+def _post_slugs():
+    blog = os.path.join(CONTENT, "blog")
+    return sorted(
+        name
+        for name in os.listdir(blog)
+        if os.path.isfile(os.path.join(blog, name, "index.md"))
+    )
+
+
 class TestInternalLinks(unittest.TestCase):
+    def test_every_post_is_listed_on_the_index(self):
+        with open(os.path.join(CONTENT, "index.md"), encoding="utf-8") as f:
+            index = f.read()
+        for slug in _post_slugs():
+            self.assertIn(f"(/blog/{slug})", index, f"post {slug} is not on the index")
+
+    def test_images_are_webp(self):
+        images = os.path.join(STATIC, "images")
+        for name in os.listdir(images):
+            if name.startswith("."):
+                continue
+            self.assertTrue(name.endswith(".webp"), f"convert {name} to webp")
+
     def test_every_page_link_has_a_source_page(self):
         for source, target in _internal_links():
             if target.startswith("/images/"):

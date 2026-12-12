@@ -73,9 +73,40 @@ Every page is wrapped in a `<div>`, which sits inside the template's `<article>`
 | `test_markdown_to_html_node.py` | full document rendering per block type |
 | `test_extract_title.py` | h1 lookup, whitespace, missing title |
 | `test_main.py` | base path rewriting, recursive page generation, static copying and cleanup |
-| `test_content_links.py` | every internal link in `content/` resolves to a page or static image |
+| `test_content_links.py` | every post is on the index, every internal link resolves, every image is webp |
 
 Filesystem behavior is covered by the temporary-directory tests in `test_main.py`. Deployment itself is checked by running `build.sh` and loading the generated pages.
+
+## Adding a post
+
+Two edits and one image:
+
+1. Create `content/blog/<slug>/index.md`. The slug is the URL: `content/blog/furlinks/index.md` becomes `/blog/furlinks`.
+2. Add one line to the list in `content/index.md`:
+   `- [Title](/blog/<slug>). One sentence on what it does.`
+3. Drop the screenshot in `static/images/<name>.webp` and reference it as `/images/<name>.webp`. Convert first with `cwebp -q 85 shot.png -o static/images/<name>.webp`; drop the PNG, then rebuild. That `-q 85` is what keeps the folder under 1 MB, because the test suite rejects any non-webp file there.
+
+Skeleton:
+
+```markdown
+# Post title
+
+[< Back Home](/)
+
+![What the screenshot shows](/images/<name>.webp)
+
+One paragraph: what it does and why it exists.
+
+## What it does
+
+## Stack
+
+## Testing
+
+## What I learned
+```
+
+`./test.sh` then fails if the post is missing from the index, links to a page that does not exist, or points at a missing or non-webp image. `./build.sh` and check the page before committing.
 
 ## Known limits
 
