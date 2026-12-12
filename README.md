@@ -2,7 +2,7 @@
 
 A static site generator written in plain Python. It reads Markdown from `content/`, wraps each page in `template.html`, and writes finished HTML into `docs/`, which GitHub Pages serves at [gelogabz.github.io/static-site-gen](https://gelogabz.github.io/static-site-gen/).
 
-This is the final project of the Boot.dev curriculum. The site itself is a collection of write-ups on every Boot.dev project I have finished.
+This is one of the projects in the Boot.dev curriculum. The site itself is a collection of write-ups on every Boot.dev project I have finished.
 
 ## Run it locally
 
@@ -30,16 +30,16 @@ Unit-level tests. They cover the Markdown pipeline end to end, from `TextNode` e
 
 ## Project layout
 
-| Path | Purpose |
-|---|---|
-| `content/` | Markdown source, one `index.md` per page |
-| `static/` | CSS and images, copied verbatim into the build |
-| `src/` | The generator and its tests |
-| `template.html` | The one page template |
-| `docs/` | Generated site (committed for GitHub Pages) |
-| `dev/` | Local build output (gitignored) |
-| `build.sh` | Production build, base path taken from the repo name |
-| `main.sh` | Local build into `dev/` and server |
-| `test.sh` | Test runner |
+| Path            | Purpose                                              |
+| --------------- | ---------------------------------------------------- |
+| `content/`      | Markdown source, one `index.md` per page             |
+| `static/`       | CSS and images, copied verbatim into the build       |
+| `src/`          | The generator and its tests                          |
+| `template.html` | The one page template                                |
+| `docs/`         | Generated site (committed for GitHub Pages)          |
+| `dev/`          | Local build output (gitignored)                      |
+| `build.sh`      | Production build, base path taken from the repo name |
+| `main.sh`       | Local build into `dev/` and server                   |
+| `test.sh`       | Test runner                                          |
 
 The architecture, data flow, and test inventory are in [SITE-DETAILS.md](SITE-DETAILS.md).
