@@ -1,4 +1,5 @@
 import unittest
+
 from textnode import TextNode, TextType
 
 
@@ -33,7 +34,9 @@ class TestTextNode(unittest.TestCase):
         self.assertIsNone(node.url)
 
     def test_repr(self):
-        node = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
+        node = TextNode(
+            "This is some anchor text", TextType.LINK, "https://www.boot.dev"
+        )
         self.assertEqual(
             repr(node), "TextNode(This is some anchor text, link, https://www.boot.dev)"
         )

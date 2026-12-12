@@ -1,4 +1,5 @@
 import unittest
+
 from blockmarkdown import extract_title
 
 
@@ -14,11 +15,11 @@ class TestExtractTitle(unittest.TestCase):
         self.assertEqual(extract_title(md), "Real Title")
 
     def test_no_h1_raises(self):
-        with self.assertRaises(Exception):
+        with self.assertRaises(ValueError):
             extract_title("## Only a subheading\n\nparagraph")
 
     def test_empty_raises(self):
-        with self.assertRaises(Exception):
+        with self.assertRaises(ValueError):
             extract_title("")
 
     def test_ignores_heading_like_line_inside_code_fence(self):

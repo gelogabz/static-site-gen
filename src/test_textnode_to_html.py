@@ -1,5 +1,5 @@
 import unittest
-from htmlnode import LeafNode
+
 from textnode import TextNode, TextType, text_node_to_html_node
 
 

@@ -51,10 +51,7 @@ class LeafNode(HTMLNode):
             return escape(self.value)
         if self.tag in self.VOID_TAGS:
             return f"<{self.tag}{self.props_to_html()} />"
-        return (
-            f"<{self.tag}{self.props_to_html()}>"
-            f"{escape(self.value)}</{self.tag}>"
-        )
+        return f"<{self.tag}{self.props_to_html()}>{escape(self.value)}</{self.tag}>"
 
     def __repr__(self):
         return f"LeafNode({self.tag}, {self.value}, {self.props})"

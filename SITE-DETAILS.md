@@ -46,6 +46,8 @@ Blocks are separated by blank lines. A line that starts with three backticks tog
 
 Every page is wrapped in a `<div>`, which sits inside the template's `<article>`. The template also closes every page with a `<footer class="site-footer">` linking to the portfolio and the LeaveNothing journal, so new pages get it without any content change.
 
+`<title>` comes from `page_title()` in `src/main.py`: `content/index.md` gets `SITE_TITLE`, every other page gets its own h1.
+
 ## Base paths and output
 
 `main.py` takes two optional arguments: a base path (default `/`) and an output directory (default `docs`). It rewrites `href="/` and `src="/` in the finished page so links point under the prefix.

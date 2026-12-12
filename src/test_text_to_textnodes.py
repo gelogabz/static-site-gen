@@ -1,4 +1,5 @@
 import unittest
+
 from textnode import TextNode, TextType, text_to_textnodes
 
 
@@ -58,7 +59,9 @@ class TestTextToTextNodes(unittest.TestCase):
                 TextNode("img", TextType.IMAGE, "https://i.imgur.com/a.png"),
                 TextNode("link", TextType.LINK, "https://boot.dev"),
             ],
-            text_to_textnodes("![img](https://i.imgur.com/a.png)[link](https://boot.dev)"),
+            text_to_textnodes(
+                "![img](https://i.imgur.com/a.png)[link](https://boot.dev)"
+            ),
         )
 
 

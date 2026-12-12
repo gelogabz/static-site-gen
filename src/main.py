@@ -4,6 +4,15 @@ import sys
 
 from blockmarkdown import extract_title, markdown_to_html_node
 
+SITE_TITLE = "Gelo's Bootdev Projects"
+
+
+def page_title(from_path: str, markdown: str) -> str:
+    """The home page carries the site name; every other page uses its h1."""
+    if os.path.dirname(from_path) == "content":
+        return SITE_TITLE
+    return extract_title(markdown)
+
 
 def copy_static(source: str, destination: str) -> None:
     if not os.path.isdir(source):
@@ -51,7 +60,7 @@ def generate_page(
         template = template_file.read()
 
     page_html = (
-        template.replace("{{ Title }}", extract_title(markdown))
+        template.replace("{{ Title }}", page_title(from_path, markdown))
         .replace("{{ Content }}", markdown_to_html_node(markdown).to_html())
         .replace('href="/', f'href="{basepath}')
         .replace('src="/', f'src="{basepath}')

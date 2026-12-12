@@ -60,7 +60,9 @@ class TestInternalLinks(unittest.TestCase):
             if not target.startswith("/images/"):
                 continue
             image = os.path.join(STATIC, target.lstrip("/"))
-            self.assertTrue(os.path.isfile(image), f"{source} links to missing {target}")
+            self.assertTrue(
+                os.path.isfile(image), f"{source} links to missing {target}"
+            )
 
 
 class TestTemplate(unittest.TestCase):

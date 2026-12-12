@@ -1,4 +1,5 @@
 import unittest
+
 from blockmarkdown import BlockType, block_to_block_type
 
 

@@ -1,4 +1,5 @@
 import unittest
+
 from blockmarkdown import markdown_to_blocks
 
 
@@ -70,7 +71,9 @@ outro"""
 use ``` inside code
 still code
 ```"""
-        self.assertEqual(markdown_to_blocks(md), ["```\nuse ``` inside code\nstill code\n```"])
+        self.assertEqual(
+            markdown_to_blocks(md), ["```\nuse ``` inside code\nstill code\n```"]
+        )
 
     def test_fence_inside_paragraph_does_not_open(self):
         md = """a paragraph
@@ -84,7 +87,9 @@ next block"""
     def test_heading_starts_new_block_without_blank_line(self):
         md = """# Title
 Intro text under the title"""
-        self.assertEqual(markdown_to_blocks(md), ["# Title", "Intro text under the title"])
+        self.assertEqual(
+            markdown_to_blocks(md), ["# Title", "Intro text under the title"]
+        )
 
 
 if __name__ == "__main__":

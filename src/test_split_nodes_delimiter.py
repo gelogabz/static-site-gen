@@ -1,4 +1,5 @@
 import unittest
+
 from textnode import TextNode, TextType, split_nodes_delimiter
 
 

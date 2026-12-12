@@ -1,5 +1,5 @@
-from enum import Enum
 import re
+from enum import Enum
 
 from htmlnode import HTMLNode, LeafNode, ParentNode
 from textnode import text_node_to_html_node, text_to_textnodes
@@ -122,10 +122,7 @@ def _quote_to_html_node(block: str) -> HTMLNode:
 
 
 def _unordered_list_to_html_node(block: str) -> HTMLNode:
-    items = [
-        ParentNode("li", text_to_children(line[2:]))
-        for line in block.split("\n")
-    ]
+    items = [ParentNode("li", text_to_children(line[2:])) for line in block.split("\n")]
     return ParentNode("ul", items)
 
 

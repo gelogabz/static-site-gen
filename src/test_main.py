@@ -2,7 +2,13 @@ import os
 import tempfile
 import unittest
 
-from main import copy_static, generate_page, generate_pages_recursive
+from main import (
+    SITE_TITLE,
+    copy_static,
+    generate_page,
+    generate_pages_recursive,
+    page_title,
+)
 
 
 def _write(path: str, content: str) -> None:
@@ -14,6 +20,17 @@ def _write(path: str, content: str) -> None:
 def _read(path: str) -> str:
     with open(path, encoding="utf-8") as f:
         return f.read()
+
+
+class TestPageTitle(unittest.TestCase):
+    def test_root_page_uses_site_title(self):
+        self.assertEqual(page_title("content/index.md", "# Hey, I'm Gelo"), SITE_TITLE)
+
+    def test_nested_page_uses_its_h1(self):
+        self.assertEqual(
+            page_title("content/blog/bookbot/index.md", "# bookbot, rebuilt"),
+            "bookbot, rebuilt",
+        )
 
 
 class TestGeneratePage(unittest.TestCase):
@@ -100,7 +117,9 @@ class TestCopyStatic(unittest.TestCase):
             copy_static(source, destination)
 
             self.assertTrue(os.path.isfile(os.path.join(destination, "index.css")))
-            self.assertTrue(os.path.isfile(os.path.join(destination, "nested", "pic.png")))
+            self.assertTrue(
+                os.path.isfile(os.path.join(destination, "nested", "pic.png"))
+            )
             self.assertFalse(os.path.exists(os.path.join(destination, ".DS_Store")))
             self.assertFalse(os.path.exists(os.path.join(destination, "stale.txt")))
 

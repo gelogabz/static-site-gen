@@ -1,4 +1,5 @@
 import unittest
+
 from textnode import extract_markdown_images, extract_markdown_links
 
 
@@ -7,9 +8,7 @@ class TestExtractMarkdown(unittest.TestCase):
         matches = extract_markdown_images(
             "This is text with an ![image](https://i.imgur.com/zjjcJKZ.png)"
         )
-        self.assertListEqual(
-            [("image", "https://i.imgur.com/zjjcJKZ.png")], matches
-        )
+        self.assertListEqual([("image", "https://i.imgur.com/zjjcJKZ.png")], matches)
 
     def test_extract_multiple_images(self):
         text = (
@@ -42,9 +41,7 @@ class TestExtractMarkdown(unittest.TestCase):
 
     def test_extract_links_ignores_images(self):
         text = "an image ![alt](https://img.png) and a link [anchor](https://link)"
-        self.assertListEqual(
-            [("anchor", "https://link")], extract_markdown_links(text)
-        )
+        self.assertListEqual([("anchor", "https://link")], extract_markdown_links(text))
 
     def test_extract_no_links(self):
         self.assertListEqual([], extract_markdown_links("just plain text"))
