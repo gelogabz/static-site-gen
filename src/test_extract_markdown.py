@@ -49,6 +49,13 @@ class TestExtractMarkdown(unittest.TestCase):
     def test_extract_no_links(self):
         self.assertListEqual([], extract_markdown_links("just plain text"))
 
+    def test_extract_link_with_parentheses_in_url(self):
+        text = "[Foo](https://en.wikipedia.org/wiki/Foo_(bar))"
+        self.assertListEqual(
+            [("Foo", "https://en.wikipedia.org/wiki/Foo_(bar)")],
+            extract_markdown_links(text),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

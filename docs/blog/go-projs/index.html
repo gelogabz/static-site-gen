@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning Go with three tiny modules</title>
+    <link href="/static-site-gen/index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <article><div><h1>Learning Go with three tiny modules</h1><p><a href="/static-site-gen/">&lt; Back Home</a></p><p><img src="/static-site-gen/images/go-projs-terminal.webp" alt="Two Go programs printing their output" /></p><p>Three small Go modules from the start of the Go course. None of them do anything useful on their own. Together they cover the parts of Go that trip up someone arriving from Python: modules, imports, local replaces, and pulling in a third-party package.</p><h2>mystrings</h2><p>A package with one function, <code>Reverse</code>, that walks a string rune by rune and prepends each one. It is the module the other two import.</p><pre><code>func Reverse(s string) string {
+	result := &quot;&quot;
+	for _, v := range s {
+		result = string(v) + result
+	}
+	return result
+}
+</code></pre><p>Rune-by-rune matters. Indexing bytes would mangle any non-ASCII text, and Go makes the difference visible in the loop syntax.</p><h2>hellogo</h2><p>A <code>main</code> package that prints <code>mystrings.Reverse(&quot;hello world&quot;)</code>, which comes out as <code>dlrow olleh</code>. The interesting part is <code>go.mod</code>: a <code>replace</code> directive points the import path at <code>../mystrings</code>, so the module resolves locally instead of from a registry. That is how you develop two modules side by side without publishing either.</p><h2>datetest</h2><p>A one-file program that pulls <code>github.com/wagslane/go-tinytime</code> from the module proxy and adds 48 hours to a Unix timestamp. It is the smallest possible test of <code>go get</code>, <code>go mod tidy</code>, and the import path rules.</p><pre><code>1585750374 converted to a tinytime is: 2020-04-03T14:12:54Z
+</code></pre><h2>Stack</h2><p>Go 1.27. Three modules, two of them local, one dependency from the proxy. No tests yet; these are exercise programs, and the output in the screenshot is from real runs.</p></div></article>
+  </body>
+</html>

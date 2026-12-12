@@ -6,21 +6,30 @@ from blockmarkdown import extract_title, markdown_to_html_node
 
 
 def copy_static(source: str, destination: str) -> None:
-    if os.path.exists(destination):
-        for entry in os.listdir(destination):
-            path = os.path.join(destination, entry)
-            if os.path.isfile(path):
-                os.remove(path)
-            else:
-                shutil.rmtree(path)
-    else:
-        os.mkdir(destination)
-
+    if not os.path.isdir(source):
+        raise FileNotFoundError(f"Static source directory not found: {source}")
+    _clear_directory(destination)
     _copy_recursive(source, destination)
+
+
+def _clear_directory(directory: str) -> None:
+    if not os.path.exists(directory):
+        os.mkdir(directory)
+        return
+
+    for entry in os.listdir(directory):
+        path = os.path.join(directory, entry)
+        if os.path.isfile(path):
+            os.remove(path)
+        else:
+            shutil.rmtree(path)
 
 
 def _copy_recursive(source: str, destination: str) -> None:
     for entry in os.listdir(source):
+        if entry.startswith("."):
+            continue
+
         source_path = os.path.join(source, entry)
         destination_path = os.path.join(destination, entry)
         if os.path.isfile(source_path):
@@ -34,28 +43,21 @@ def _copy_recursive(source: str, destination: str) -> None:
 def generate_page(
     from_path: str, template_path: str, dest_path: str, basepath: str
 ) -> None:
-    print(
-        f"Generating page from {from_path} to {dest_path} using {template_path}"
-    )
+    print(f"Generating page from {from_path} to {dest_path} using {template_path}")
 
     with open(from_path, encoding="utf-8") as markdown_file:
         markdown = markdown_file.read()
     with open(template_path, encoding="utf-8") as template_file:
         template = template_file.read()
 
-    content_html = markdown_to_html_node(markdown).to_html()
-    title = extract_title(markdown)
-
     page_html = (
-        template.replace("{{ Title }}", title)
-        .replace("{{ Content }}", content_html)
+        template.replace("{{ Title }}", extract_title(markdown))
+        .replace("{{ Content }}", markdown_to_html_node(markdown).to_html())
         .replace('href="/', f'href="{basepath}')
         .replace('src="/', f'src="{basepath}')
     )
 
-    destination_dir = os.path.dirname(dest_path)
-    if destination_dir:
-        os.makedirs(destination_dir, exist_ok=True)
+    os.makedirs(os.path.dirname(dest_path) or ".", exist_ok=True)
     with open(dest_path, "w", encoding="utf-8") as destination_file:
         destination_file.write(page_html)
 
@@ -81,8 +83,11 @@ def generate_pages_recursive(
 
 def main() -> None:
     basepath = sys.argv[1] if len(sys.argv) > 1 else "/"
-    copy_static("static", "docs")
-    generate_pages_recursive("content", "template.html", "docs", basepath)
+    output_dir = sys.argv[2] if len(sys.argv) > 2 else "docs"
+    if not basepath.endswith("/"):
+        basepath += "/"
+    copy_static("static", output_dir)
+    generate_pages_recursive("content", "template.html", output_dir, basepath)
 
 
 if __name__ == "__main__":

@@ -1,17 +1,70 @@
-body {
-  background-color: #1f1c25;
-  color: #f0e6d1;
-  font-family: "Luminari", "Georgia", serif;
-  line-height: 1.7;
-  margin: 0;
-  padding: 20px;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/outfit.woff2") format("woff2");
 }
 
-b {
-  font-weight: 900;
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/lato-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/lato-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/lato-400-italic.woff2") format("woff2");
+}
+
+:root {
+  --paper: #f5f2e9;
+  --surface: #fbf9f3;
+  --ink: #161c18;
+  --muted: #5a665d;
+  --line: #d5d0c1;
+  --line-strong: #b8b2a1;
+  --brand: #1e3a2c;
+  --accent: #2f6b5a;
+  --code-bg: #eae4d5;
+  --font-display: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Lato", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+article {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 6rem;
 }
 
 h1,
@@ -20,111 +73,180 @@ h3,
 h4,
 h5,
 h6 {
-  color: #dda15e;
-  margin-top: 24px;
-  margin-bottom: 16px;
-  text-shadow: 2px 2px 4px #000;
+  font-family: var(--font-display);
+  color: var(--brand);
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 2.5em;
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.1rem, 5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h1 + p {
+  margin-top: -0.5rem;
+  color: var(--muted);
+  font-size: 1.2rem;
 }
 
 h2 {
-  font-size: 2em;
+  margin: 3rem 0 1rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 h3 {
-  font-size: 1.5em;
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
-h4,
-h5,
-h6 {
-  font-size: 1.2em;
+p {
+  margin: 0 0 1.25rem;
 }
 
 a {
-  color: #e0a96d;
-  text-decoration: none;
-  border-bottom: 2px solid #e0a96d;
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 160ms ease;
 }
 
 a:hover {
-  color: #f4a261;
-  border-color: #f4a261;
+  color: var(--brand);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+strong {
+  font-weight: 700;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 2rem 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+blockquote {
+  margin: 2rem 0;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 3px solid var(--line-strong);
+  color: var(--muted);
+  font-style: italic;
+}
+
+blockquote p {
+  margin-bottom: 0.75rem;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
 }
 
 ul,
 ol {
-  padding-left: 30px;
+  margin: 0 0 1.5rem;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+li::marker {
+  color: var(--muted);
 }
 
 code {
-  background-color: #3c3c42;
-  border-radius: 6px;
-  color: #e9c46a;
-  padding: 0.4em 0.6em;
-  font-family: "Courier New", monospace;
+  padding: 0.1em 0.35em;
+  background: var(--code-bg);
+  border-radius: 3px;
+  font-family: "SF Mono", "Menlo", "Courier New", monospace;
+  font-size: 0.86em;
+}
+
+pre {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--brand);
+  border-radius: 4px;
+  overflow-x: auto;
 }
 
 pre code {
   padding: 0;
+  background: none;
+  color: #f3ecdb;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
-pre {
-  background-color: #3c3c42;
-  border-radius: 6px;
-  padding: 1em;
-  overflow: auto;
-  box-shadow: 2px 2px 6px #000;
+hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
 }
 
-blockquote {
-  background-color: #2e2c35;
-  border-left: 4px solid #8d99ae;
-  padding-left: 2em;
-  margin-left: 0;
-  padding-top: 0.5em;
-  padding-bottom: 0.5em;
-  padding-right: 0.5em;
-  color: #ddd;
-  font-style: italic;
+/* The home page turns its intro-adjacent markdown list into an index of posts. */
+h1 + p + ul {
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 6px;
-  border: 3px solid #3c3c42;
-  box-shadow: 3px 3px 6px #000;
+h1 + p + ul li {
+  margin: 0;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.6;
 }
 
-::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+h1 + p + ul li a {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-::-webkit-scrollbar-track {
-  background: #1f1c25;
-  border-radius: 6px;
+h1 + p + ul li a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
-::-webkit-scrollbar-thumb {
-  background-color: #3c3c42;
-  border-radius: 6px;
-  border: 3px solid #1f1c25;
+::selection {
+  background: var(--accent);
+  color: var(--surface);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: #5a5466;
-}
+@media (max-width: 600px) {
+  article {
+    padding: 2.75rem 1.25rem 4rem;
+  }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #3c3c42 #1f1c25;
-}
+  body {
+    font-size: 1.0625rem;
+  }
 
-::-webkit-scrollbar-corner {
-  background: #1f1c25;
+  pre {
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    border-radius: 0;
+  }
 }

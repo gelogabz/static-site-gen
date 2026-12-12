@@ -21,6 +21,10 @@ class TestExtractTitle(unittest.TestCase):
         with self.assertRaises(Exception):
             extract_title("")
 
+    def test_ignores_heading_like_line_inside_code_fence(self):
+        md = "```\n# not the title\n```\n\n# Real Title"
+        self.assertEqual(extract_title(md), "Real Title")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bayan: answers grounded in bettergov.ph</title>
+    <link href="/static-site-gen/index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <article><div><h1>Bayan: answers grounded in bettergov.ph</h1><p><a href="/static-site-gen/">&lt; Back Home</a></p><p><img src="/static-site-gen/images/bayan-ui.webp" alt="Bayan answering a question about NBI clearance" /></p><p>Bayan is a question-answering assistant for <a href="https://bettergov.ph/">bettergov.ph</a>, the volunteer-run portal of the Republic of the Philippines. Ask about a service, a permit, or the agency that handles it, and it answers from a snapshot of the site with citations that link back to the page.</p><p>It is a fan project, not an official one. bettergov.ph is not affiliated with it, and any mistakes in the assistant are mine, not theirs.</p><h2>How it answers</h2><p>The retriever is BM25, written by hand with no dependencies. The corpus is about 1,100 documents: the site&#x27;s directory index of services and agencies, plus its rendered <code>/guides/*</code> how-to pages. Those are committed as JSON, so retrieval runs offline and gives the same results every time.</p><p>The model only ever sees the passages that were retrieved. That constraint is the whole design. If the snapshot has no answer, the assistant says so and points at the nearest related service rather than inventing one. Replies carry bracketed citations like <code>[2]</code> that link to the source page.</p><pre><code>question ─▶ BM25 retriever ─▶ top-k passages ─▶ grounded prompt ─▶ LLM ─▶ answer + citations
+</code></pre><p>Three backends sit behind one OpenAI-compatible code path: OpenRouter for free models (the default), a local Ollama model, or Google Gemini&#x27;s free tier. The <code>--offline</code> flag prints the ranked passages without calling a model, which is how I check the retriever on its own.</p><h2>Pulling the corpus</h2><p>The guides come from a client-rendered React app, so <code>urllib</code> alone cannot see them. A Playwright script renders each page and saves the text. The index pages come straight from <code>urllib</code>. The capture scripts live in <code>tools/</code> and their output is committed, which is why the tool still works with the network off.</p><h2>Stack</h2><p>Python 3.11 or newer. Hand-written BM25 for retrieval, the <code>openai</code> SDK against OpenRouter, Ollama, or Gemini, a standard-library <code>http.server</code> UI that streams newline-delimited JSON, Playwright for data capture. Fourteen pytest cases.</p><p><img src="/static-site-gen/images/bayan-cli.webp" alt="The same engine on the command line" /></p></div></article>
+  </body>
+</html>

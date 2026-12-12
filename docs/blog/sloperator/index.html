@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sloperator: an interpreter for SlopLang</title>
+    <link href="/static-site-gen/index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <article><div><h1>Sloperator: an interpreter for SlopLang</h1><p><a href="/static-site-gen/">&lt; Back Home</a></p><p><img src="/static-site-gen/images/sloperator-terminal.webp" alt="FizzBuzz running in Sloperator" /></p><p>Sloperator is a tree-walking interpreter for SlopLang, a small language built on Boot.dev&#x27;s AI coding starter repo. The joke is the vocabulary: <code>slop</code> declares a variable, <code>clanker</code> defines a function, <code>hallucinate</code> prints, and every statement ends with a sparkle. The work underneath is a normal three-stage interpreter.</p><h2>The pipeline</h2><p>The lexer turns source text into tokens. The parser turns tokens into an AST. The evaluator walks the AST with a scope chain and produces values. <code>runner.py</code> wires the three stages together, and <code>sloperator.py</code> is the CLI in front of it.</p><p>SlopLang has integers, floats, booleans, strings, and functions with closures. Control flow is <code>vibe</code>/<code>nah</code> for if/else and <code>ralph</code> for while loops. Strings must use curly quotes; a straight quote is a lexical error on purpose, because it forces the lexer to actually think about Unicode.</p><pre><code>clanker describe(count) {
+    vibe count &gt; 1 {
+        ship “big slop”✨
+    } nah {
+        ship “small slop”✨
+    }
+}
+</code></pre><p><code>--check</code> runs the lexer and parser without executing anything. On success it prints nothing and exits 0; lexical and syntax errors go to stderr with status 1. Runtime errors cannot show up there because nothing runs.</p><h2>Tooling</h2><p>The language spec lives in <code>docs/spec.md</code> and covers keywords, values, scoping, control flow, operators, grammar, and the error format. Tests are pytest, with 181 cases passing at the moment. Ruff handles formatting and linting, <code>ty</code> handles type checking, and uv manages the environment.</p><p>There is also a playground: <code>uv run playground/server.py</code> serves an editor on port 8080, which is the fastest way to try a snippet without touching a file.</p><h2>What I took from it</h2><p>The lexer was the easy part. The parser taught me lookahead and error recovery. The evaluator taught me the difference between an environment and a scope, and why closures need the one they were born in. Writing 181 tests felt excessive until the first refactor.</p></div></article>
+  </body>
+</html>

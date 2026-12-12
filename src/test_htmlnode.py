@@ -38,6 +38,13 @@ class TestHTMLNode(unittest.TestCase):
         self.assertIsNone(node.children)
         self.assertIsNone(node.props)
 
+    def test_props_to_html_escapes_quotes(self):
+        node = HTMLNode(tag="img", props={"alt": 'a "quoted" alt', "src": "/a&b.png"})
+        self.assertEqual(
+            node.props_to_html(),
+            ' alt="a &quot;quoted&quot; alt" src="/a&amp;b.png"',
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

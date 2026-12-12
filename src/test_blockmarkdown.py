@@ -50,6 +50,42 @@ This is a paragraph of text.
     def test_empty_string(self):
         self.assertEqual(markdown_to_blocks(""), [])
 
+    def test_blank_line_inside_code_fence_kept(self):
+        md = """intro
+
+```
+line one
+
+line two
+```
+
+outro"""
+        self.assertEqual(
+            markdown_to_blocks(md),
+            ["intro", "```\nline one\n\nline two\n```", "outro"],
+        )
+
+    def test_inline_backticks_inside_fence_do_not_close_it(self):
+        md = """```
+use ``` inside code
+still code
+```"""
+        self.assertEqual(markdown_to_blocks(md), ["```\nuse ``` inside code\nstill code\n```"])
+
+    def test_fence_inside_paragraph_does_not_open(self):
+        md = """a paragraph
+``` not a fence
+
+next block"""
+        self.assertEqual(
+            markdown_to_blocks(md), ["a paragraph\n``` not a fence", "next block"]
+        )
+
+    def test_heading_starts_new_block_without_blank_line(self):
+        md = """# Title
+Intro text under the title"""
+        self.assertEqual(markdown_to_blocks(md), ["# Title", "Intro text under the title"])
+
 
 if __name__ == "__main__":
     unittest.main()

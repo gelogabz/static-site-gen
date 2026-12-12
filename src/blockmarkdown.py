@@ -2,7 +2,7 @@ from enum import Enum
 import re
 
 from htmlnode import HTMLNode, LeafNode, ParentNode
-from textnode import TextNode, TextType, text_node_to_html_node, text_to_textnodes
+from textnode import text_node_to_html_node, text_to_textnodes
 
 
 class BlockType(Enum):
@@ -14,15 +14,47 @@ class BlockType(Enum):
     ORDERED_LIST = "ordered_list"
 
 
+_HEADING = re.compile(r"^#{1,6} ")
+
+
 def markdown_to_blocks(markdown: str) -> list[str]:
-    blocks = markdown.split("\n\n")
-    return [block.strip() for block in blocks if block.strip()]
+    """Split on blank lines, but keep fenced code blocks intact."""
+    blocks = []
+    current = []
+    fence_length = 0
+
+    for line in markdown.split("\n"):
+        stripped = line.strip()
+
+        if fence_length > 0:
+            if stripped and set(stripped) == {"`"} and len(stripped) >= fence_length:
+                fence_length = 0
+        elif not current:
+            if stripped.startswith("```"):
+                fence_length = len(stripped) - len(stripped.lstrip("`"))
+        elif _HEADING.match(current[0]) or _HEADING.match(line):
+            # A heading is a one-line block even without a blank line around it.
+            blocks.append("\n".join(current).strip())
+            current = []
+
+        if stripped == "" and fence_length == 0:
+            if current:
+                blocks.append("\n".join(current).strip())
+                current = []
+            continue
+
+        current.append(line)
+
+    if current:
+        blocks.append("\n".join(current).strip())
+
+    return [block for block in blocks if block]
 
 
 def block_to_block_type(block: str) -> BlockType:
     lines = block.split("\n")
 
-    if re.match(r"^#{1,6} ", block):
+    if _HEADING.match(block):
         return BlockType.HEADING
 
     if block.startswith("```") and block.endswith("```"):
@@ -53,8 +85,12 @@ def text_to_children(text: str) -> list[HTMLNode]:
 
 
 def extract_title(markdown: str) -> str:
+    in_fence = False
     for line in markdown.split("\n"):
-        if line.startswith("# "):
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if not in_fence and line.startswith("# "):
             return line[2:].strip()
     raise ValueError("Markdown document has no h1 header")
 
@@ -71,9 +107,10 @@ def _heading_to_html_node(block: str) -> HTMLNode:
 
 
 def _code_to_html_node(block: str) -> HTMLNode:
-    content = block.strip("`")
-    if content.startswith("\n"):
-        content = content[1:]
+    lines = block.split("\n")
+    content = "\n".join(lines[1:-1])
+    if len(lines) > 2:
+        content += "\n"
     code_node = LeafNode(None, content)
     return ParentNode("pre", [ParentNode("code", [code_node])])
 
@@ -100,20 +137,19 @@ def _ordered_list_to_html_node(block: str) -> HTMLNode:
     return ParentNode("ol", items)
 
 
+_BLOCK_CONVERTERS = {
+    BlockType.PARAGRAPH: _paragraph_to_html_node,
+    BlockType.HEADING: _heading_to_html_node,
+    BlockType.CODE: _code_to_html_node,
+    BlockType.QUOTE: _quote_to_html_node,
+    BlockType.UNORDERED_LIST: _unordered_list_to_html_node,
+    BlockType.ORDERED_LIST: _ordered_list_to_html_node,
+}
+
+
 def markdown_to_html_node(markdown: str) -> HTMLNode:
-    block_nodes = []
-    for block in markdown_to_blocks(markdown):
-        block_type = block_to_block_type(block)
-        if block_type == BlockType.PARAGRAPH:
-            block_nodes.append(_paragraph_to_html_node(block))
-        elif block_type == BlockType.HEADING:
-            block_nodes.append(_heading_to_html_node(block))
-        elif block_type == BlockType.CODE:
-            block_nodes.append(_code_to_html_node(block))
-        elif block_type == BlockType.QUOTE:
-            block_nodes.append(_quote_to_html_node(block))
-        elif block_type == BlockType.UNORDERED_LIST:
-            block_nodes.append(_unordered_list_to_html_node(block))
-        elif block_type == BlockType.ORDERED_LIST:
-            block_nodes.append(_ordered_list_to_html_node(block))
+    block_nodes = [
+        _BLOCK_CONVERTERS[block_to_block_type(block)](block)
+        for block in markdown_to_blocks(markdown)
+    ]
     return ParentNode("div", block_nodes)

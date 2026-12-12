@@ -1,46 +1,11 @@
-# Tolkien Fan Club
+# Boot.dev, project by project
 
-![JRR Tolkien sitting](/images/tolkien.png)
+A running index of the projects I've built through Boot.dev's curriculum. Each write-up covers what the thing does, what it's built with, and what I actually learned making it.
 
-Here's the deal, **I like Tolkien**.
-
-> "I am in fact a Hobbit in all but size."
->
-> -- J.R.R. Tolkien
-
-## Blog posts
-
-- [Why Glorfindel is More Impressive than Legolas](/blog/glorfindel)
-- [Why Tom Bombadil Was a Mistake](/blog/tom)
-- [The Unparalleled Majesty of "The Lord of the Rings"](/blog/majesty)
-
-## Reasons I like Tolkien
-
-- You can spend years studying the legendarium and still not understand its depths
-- It can be enjoyed by children and adults alike
-- Disney _didn't ruin it_ (okay, but Amazon might have)
-- It created an entirely new genre of fantasy
-
-## My favorite characters (in order)
-
-1. Gandalf
-2. Bilbo
-3. Sam
-4. Glorfindel
-5. Galadriel
-6. Elrond
-7. Thorin
-8. Sauron
-9. Aragorn
-
-Here's what `elflang` looks like (the perfect coding language):
-
-```
-func main(){
-    fmt.Println("Aiya, Ambar!")
-}
-```
-
-Want to get in touch? [Contact me here](/contact).
-
-This site was generated with a custom-built [static site generator](https://www.boot.dev/courses/build-static-site-generator-python) from the course on [Boot.dev](https://www.boot.dev).
+- [A static site generator in plain Python](/blog/static-site-generator). Markdown in, HTML out, no dependencies beyond the standard library.
+- [bookbot, rebuilt](/blog/bookbot). A reading report for any text file, sorted into letter bars and word counts.
+- [Deep Field: Asteroids as line art](/blog/asteroids). A pygame game that also runs in the browser as WebAssembly.
+- [Bayan: answers grounded in bettergov.ph](/blog/bayan). A retrieval assistant that cites the government pages it read.
+- [Keyword search before embeddings](/blog/rag-search-engine). A small CLI over 5,000 movie records, and my first step toward RAG.
+- [Sloperator: an interpreter for SlopLang](/blog/sloperator). Lexer, parser, evaluator, and a playground, all in Python.
+- [Learning Go with three tiny modules](/blog/go-projs). A string reverser, a local module swap, and a third-party date package.

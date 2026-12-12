@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bookbot, rebuilt</title>
+    <link href="/static-site-gen/index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <article><div><h1>bookbot, rebuilt</h1><p><a href="/static-site-gen/">&lt; Back Home</a></p><p><img src="/static-site-gen/images/bookbot-report.webp" alt="A reading report for Pride and Prejudice" /></p><p>bookbot was my first Boot.dev project. The original counted words in a text file and printed a few letters. I went back and rebuilt it into a tool I would actually reach for when I want to know what a book looks like from a distance.</p><h2>What it does</h2><p>Point it at any text file and it prints four things: total word count, how often each letter shows up (with its share of all letters and a bar scaled to the biggest one), and the most common words with counts. The <code>--top N</code> flag controls how many rows appear.</p><p>Two details I care about. Apostrophes stay inside words, so <code>don&#x27;t</code> is one word and not two. And output is plain text with no color codes, which means it pipes into <code>less</code>, <code>grep</code>, or a file without cleanup.</p><p>Failure is boring on purpose. A missing file, an empty file, or a path that is a directory prints one line and exits non-zero. No traceback.</p><h2>Sample output</h2><pre><code>----------------------------------------------------------------
+  BOOKBOT  ·  a reading report
+----------------------------------------------------------------
+  file     books/pride-and-prejudice.txt
+  words    127,378
+  letters  564,000
+
+  LETTER FREQUENCY
+    e  ████████████████████████████     72,593   12.9%
+    t  ███████████████████              49,343    8.7%
+    a  █████████████████                43,826    7.8%
+
+  MOST COMMON WORDS
+    the            ████████████████████████████      4,665
+    to             ██████████████████████████        4,325
+----------------------------------------------------------------
+</code></pre><h2>Stack</h2><p>Python 3.13, standard library only. <code>argparse</code> for the CLI, <code>collections.Counter</code> for the counting, <code>re</code> for tokenizing words, <code>pathlib</code> for paths. No dependencies to install.</p><h2>Testing</h2><p>Eight <code>unittest</code> cases. The counting lives in <code>stats.py</code> as pure functions, text in and plain data out, so the tests need no fixtures and no temporary files. The screenshot above was rendered from a real run on the full novel, not hand-typed.</p></div></article>
+  </body>
+</html>

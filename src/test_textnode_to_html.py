@@ -50,7 +50,7 @@ class TestTextNodeToHTMLNode(unittest.TestCase):
         )
         self.assertEqual(
             html_node.to_html(),
-            '<img src="https://www.boot.dev/img.png" alt="An image"></img>',
+            '<img src="https://www.boot.dev/img.png" alt="An image" />',
         )
 
     def test_invalid_type_raises(self):

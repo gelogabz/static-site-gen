@@ -92,6 +92,13 @@ class TestSplitNodesDelimiter(unittest.TestCase):
     def test_empty_list(self):
         self.assertEqual(split_nodes_delimiter([], "`", TextType.CODE), [])
 
+    def test_snake_case_is_not_italic(self):
+        node = TextNode("the snake_case_name stays literal", TextType.TEXT)
+        self.assertEqual(
+            split_nodes_delimiter([node], "_", TextType.ITALIC),
+            [TextNode("the snake_case_name stays literal", TextType.TEXT)],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

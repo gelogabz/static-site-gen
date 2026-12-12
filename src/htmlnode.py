@@ -1,3 +1,6 @@
+from html import escape
+
+
 class HTMLNode:
     def __init__(self, tag=None, value=None, children=None, props=None):
         self.tag = tag
@@ -11,13 +14,17 @@ class HTMLNode:
     def props_to_html(self):
         if not self.props:
             return ""
-        return "".join(f' {key}="{value}"' for key, value in self.props.items())
+        return "".join(
+            f' {key}="{escape(str(value))}"' for key, value in self.props.items()
+        )
 
     def __repr__(self):
         return f"HTMLNode({self.tag}, {self.value}, {self.children}, {self.props})"
 
 
 class LeafNode(HTMLNode):
+    VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
     def __init__(self, tag, value, props=None):
         super().__init__(tag, value, None, props)
 
@@ -25,8 +32,13 @@ class LeafNode(HTMLNode):
         if self.value is None:
             raise ValueError("All leaf nodes must have a value")
         if self.tag is None:
-            return self.value
-        return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
+            return escape(self.value)
+        if self.tag in self.VOID_TAGS:
+            return f"<{self.tag}{self.props_to_html()} />"
+        return (
+            f"<{self.tag}{self.props_to_html()}>"
+            f"{escape(self.value)}</{self.tag}>"
+        )
 
     def __repr__(self):
         return f"LeafNode({self.tag}, {self.value}, {self.props})"

@@ -37,6 +37,14 @@ class TestLeafNode(unittest.TestCase):
             '<a href="https://www.google.com" target="_blank">Click me!</a>',
         )
 
+    def test_leaf_to_html_escapes_text(self):
+        node = LeafNode("p", "1 < 2 & 3 > 2")
+        self.assertEqual(node.to_html(), "<p>1 &lt; 2 &amp; 3 &gt; 2</p>")
+
+    def test_leaf_to_html_raw_text_escaped(self):
+        node = LeafNode(None, "<b>not bold</b>")
+        self.assertEqual(node.to_html(), "&lt;b&gt;not bold&lt;/b&gt;")
+
 
 if __name__ == "__main__":
     unittest.main()

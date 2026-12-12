@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deep Field: Asteroids as line art</title>
+    <link href="/static-site-gen/index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <article><div><h1>Deep Field: Asteroids as line art</h1><p><a href="/static-site-gen/">&lt; Back Home</a></p><p><img src="/static-site-gen/images/asteroids-gameplay.webp" alt="Gameplay from Deep Field" /></p><p>A vector Asteroids game in pygame, also playable in a browser from the same source through pygbag. I wanted the look of a plotter drawing an arcade cabinet: thin outlines on a graded deep field, no fills, no glow filters.</p><p><a href="https://gelogabz.github.io/asteroids-py/">Play it in your browser</a></p><h2>What it does</h2><p>Thrust, turn, brake, and fire, all with momentum and drag. The ship drifts like a body in space instead of sliding like a cursor.</p><p>Clear a wave and the next one arrives faster, with more rocks and quicker spawns. Every cleared field pays a bonus. A shot splits a rock into two smaller and faster ones, and the smallest rocks vanish entirely, so the field gets harder as it empties.</p><p>You get three ships. A collision costs one life, and the respawned ship blinks through a few seconds of invulnerability so you are not killed on arrival. Hits shake the screen and spray line particles tinted by the rock that broke.</p><p>There is a title card with the controls, <code>Esc</code> pauses, and the game over card shows the run&#x27;s score next to your best. The best score is written to <code>highscore.txt</code> on desktop. In the browser the sandbox has no file to write, so it lives in memory.</p><h2>The look</h2><p>The palette gives each color a job. Ivory is line art and text. Amber is score and the middle rock size. Cyan is shots and the smallest rocks. Coral is reserved for danger: the largest rock and the game-over word. Marcellus carries the title; JetBrains Mono carries every number, because score and wave want tabular figures.</p><p>Rocks are drawn as irregular line polygons that spin as they drift, not as circles. That single choice does most of the work.</p><h2>Stack</h2><p>Python 3.13, pygame 2.6 on desktop, pygbag 0.9 to ship CPython 3.12 on WebAssembly for the browser build. Six sound effects generated with a small tool and encoded to Ogg/Opus with ffmpeg. Ten <code>unittest</code> cases.</p><p><img src="/static-site-gen/images/asteroids-browser.webp" alt="The same build running in a browser" /></p></div></article>
+  </body>
+</html>
