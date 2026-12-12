@@ -1,6 +1,6 @@
-# Boot.dev, project by project
+# Hey, I'm Gelo
 
-A running index of the projects I've built through Boot.dev's curriculum. Each write-up covers what the thing does, what it's built with, and what I actually learned making it.
+These are my Boot.dev projects. Each write-up covers what the thing does, what it's built with, and what I learned making it.
 
 - [A static site generator in plain Python](/blog/static-site-generator). Markdown in, HTML out, no dependencies beyond the standard library.
 - [bookbot, rebuilt](/blog/bookbot). A reading report for any text file, sorted into letter bars and word counts.

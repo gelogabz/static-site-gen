@@ -17,5 +17,14 @@
 }
 </code></pre><p>Rune-by-rune matters. Indexing bytes would mangle any non-ASCII text, and Go makes the difference visible in the loop syntax.</p><h2>hellogo</h2><p>A <code>main</code> package that prints <code>mystrings.Reverse(&quot;hello world&quot;)</code>, which comes out as <code>dlrow olleh</code>. The interesting part is <code>go.mod</code>: a <code>replace</code> directive points the import path at <code>../mystrings</code>, so the module resolves locally instead of from a registry. That is how you develop two modules side by side without publishing either.</p><h2>datetest</h2><p>A one-file program that pulls <code>github.com/wagslane/go-tinytime</code> from the module proxy and adds 48 hours to a Unix timestamp. It is the smallest possible test of <code>go get</code>, <code>go mod tidy</code>, and the import path rules.</p><pre><code>1585750374 converted to a tinytime is: 2020-04-03T14:12:54Z
 </code></pre><h2>Stack</h2><p>Go 1.27. Three modules, two of them local, one dependency from the proxy. No tests yet; these are exercise programs, and the output in the screenshot is from real runs.</p></div></article>
+
+    <footer class="site-footer">
+      <p>
+        Gelo Baring.
+        <a href="https://gelogabz.github.io/gelobaring-intro/index.html">Portfolio</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://gelogabz.github.io/leavenothing-blog/">Journal</a>
+      </p>
+    </footer>
   </body>
 </html>

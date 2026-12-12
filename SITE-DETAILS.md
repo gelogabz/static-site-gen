@@ -44,7 +44,7 @@ Blocks are separated by blank lines. A line that starts with three backticks tog
 | Ordered list | every line starts with `n. `, starting at 1 and incrementing | `<ol><li>` |
 | Paragraph | anything else | `<p>`, newlines become spaces |
 
-Every page is wrapped in a `<div>`, which sits inside the template's `<article>`.
+Every page is wrapped in a `<div>`, which sits inside the template's `<article>`. The template also closes every page with a `<footer class="site-footer">` linking to the portfolio and the LeaveNothing journal, so new pages get it without any content change.
 
 ## Base paths and output
 

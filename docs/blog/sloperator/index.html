@@ -16,5 +16,14 @@
     }
 }
 </code></pre><p><code>--check</code> runs the lexer and parser without executing anything. On success it prints nothing and exits 0; lexical and syntax errors go to stderr with status 1. Runtime errors cannot show up there because nothing runs.</p><h2>Tooling</h2><p>The language spec lives in <code>docs/spec.md</code> and covers keywords, values, scoping, control flow, operators, grammar, and the error format. Tests are pytest, with 181 cases passing at the moment. Ruff handles formatting and linting, <code>ty</code> handles type checking, and uv manages the environment.</p><p>There is also a playground: <code>uv run playground/server.py</code> serves an editor on port 8080, which is the fastest way to try a snippet without touching a file.</p><h2>What I took from it</h2><p>The lexer was the easy part. The parser taught me lookahead and error recovery. The evaluator taught me the difference between an environment and a scope, and why closures need the one they were born in. Writing 181 tests felt excessive until the first refactor.</p></div></article>
+
+    <footer class="site-footer">
+      <p>
+        Gelo Baring.
+        <a href="https://gelogabz.github.io/gelobaring-intro/index.html">Portfolio</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://gelogabz.github.io/leavenothing-blog/">Journal</a>
+      </p>
+    </footer>
   </body>
 </html>

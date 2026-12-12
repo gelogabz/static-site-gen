@@ -9,5 +9,14 @@
 
   <body>
     <article><div><h1>Keyword search before embeddings</h1><p><a href="/static-site-gen/">&lt; Back Home</a></p><p><img src="/static-site-gen/images/rag-terminal.webp" alt="The search CLI returning five movie titles" /></p><p>This one is small: a command-line keyword search over 5,000 movie records, built as the first exercise before the course gets to embeddings and retrieval-augmented generation. It is the &quot;how hard can search be&quot; step, answered honestly.</p><h2>What it does</h2><p><code>uv run python cli/keyword_search_cli.py search police</code> prints the top five matches.</p><p>The matching is deliberately naive. Both the query and every title get lowercased, punctuation stripped, and split on whitespace. A movie matches if any query token appears inside any title token, which is why <code>fast</code> finds <code>Faster</code> and <code>police</code> finds the Police Academy sequels. Results keep the dataset order and stop at five.</p><p>There is no ranking beyond that, no score, no stemming, no synonyms. A query for <code>cop</code> will not find <code>Police Academy</code>, and a title that shares a common word with a long query ranks the same as one that shares every word.</p><h2>Stack</h2><p>Python 3.14, no dependencies. <code>argparse</code> subcommands put <code>search</code> behind a verb, <code>json</code> loads the dataset, and <code>pathlib</code> resolves the data path relative to the package so the CLI works from any directory.</p><h2>What it showed me</h2><p>Hand-rolled search is a good way to feel the problem that BM25 and vector search solve. Counting token overlap is a dozen lines and gets you something usable for a demo. The moment you want relevance, you need term weights, document frequency, and a story about what to do with words nobody typed exactly.</p><p>The README is still empty and there are no tests. Both are on the list for when this grows into the full retrieval project.</p></div></article>
+
+    <footer class="site-footer">
+      <p>
+        Gelo Baring.
+        <a href="https://gelogabz.github.io/gelobaring-intro/index.html">Portfolio</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://gelogabz.github.io/leavenothing-blog/">Journal</a>
+      </p>
+    </footer>
   </body>
 </html>

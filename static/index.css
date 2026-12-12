@@ -64,7 +64,7 @@ body {
 article {
   max-width: 46rem;
   margin: 0 auto;
-  padding: 4.5rem 1.5rem 6rem;
+  padding: 4.5rem 1.5rem 3.5rem;
 }
 
 h1,
@@ -214,6 +214,11 @@ h1 + p + ul li {
   line-height: 1.6;
 }
 
+/* The footer rule closes the list; a second line here reads as a mistake. */
+h1 + p + ul li:last-child {
+  border-bottom: none;
+}
+
 h1 + p + ul li a {
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -230,6 +235,30 @@ h1 + p + ul li a:hover {
   text-decoration-color: var(--accent);
 }
 
+/* Set on every page by the template. The rule aligns with the article's text. */
+.site-footer {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer a {
+  color: var(--muted);
+  text-decoration-color: var(--line-strong);
+}
+
+.site-footer a:hover {
+  color: var(--brand);
+}
+
 ::selection {
   background: var(--accent);
   color: var(--surface);
@@ -237,7 +266,11 @@ h1 + p + ul li a:hover {
 
 @media (max-width: 600px) {
   article {
-    padding: 2.75rem 1.25rem 4rem;
+    padding: 2.75rem 1.25rem 2.5rem;
+  }
+
+  .site-footer {
+    padding: 0 1.25rem 2rem;
   }
 
   body {

@@ -15,5 +15,14 @@
         # dispatch to the right converter...
     return ParentNode(&quot;div&quot;, block_nodes)
 </code></pre><h2>Testing</h2><p>The suite runs with <code>./test.sh</code> and covers the parser at each layer: <code>TextNode</code> equality, delimiter splitting, link and image extraction, block classification, and full document conversion. It is all unit work on strings, so nothing touches the filesystem and the whole run takes a couple of milliseconds.</p><p>The one gap I know about: any block that starts and ends with three backticks counts as code, even a single line. It has not bitten me yet, and the fix is a line count when I care.</p><h2>Build and deploy</h2><p><code>./build.sh</code> produces the production site with the repo name as the base path. <code>./main.sh</code> builds with <code>/</code> for local viewing and serves <code>docs/</code> on port 8888. GitHub Pages publishes the <code>docs/</code> folder from <code>main</code>, so the generated HTML is committed on purpose in this repo.</p></div></article>
+
+    <footer class="site-footer">
+      <p>
+        Gelo Baring.
+        <a href="https://gelogabz.github.io/gelobaring-intro/index.html">Portfolio</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://gelogabz.github.io/leavenothing-blog/">Journal</a>
+      </p>
+    </footer>
   </body>
 </html>

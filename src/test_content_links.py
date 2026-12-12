@@ -5,7 +5,12 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "content")
 STATIC = os.path.join(ROOT, "static")
+TEMPLATE = os.path.join(ROOT, "template.html")
 LINK = re.compile(r"\[[^\]]*\]\((/[^)\s]+)\)")
+FOOTER_LINKS = (
+    "https://gelogabz.github.io/gelobaring-intro/index.html",
+    "https://gelogabz.github.io/leavenothing-blog/",
+)
 
 
 def _internal_links():
@@ -56,6 +61,14 @@ class TestInternalLinks(unittest.TestCase):
                 continue
             image = os.path.join(STATIC, target.lstrip("/"))
             self.assertTrue(os.path.isfile(image), f"{source} links to missing {target}")
+
+
+class TestTemplate(unittest.TestCase):
+    def test_footer_links_to_portfolio_and_journal(self):
+        with open(TEMPLATE, encoding="utf-8") as f:
+            template = f.read()
+        for url in FOOTER_LINKS:
+            self.assertIn(url, template)
 
 
 if __name__ == "__main__":
